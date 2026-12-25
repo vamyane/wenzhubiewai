@@ -1,0 +1,15 @@
+{
+  "name": "wenzhubiewai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "稳住别歪：纯前端 Canvas 2D 叠塔 H5 小游戏（零构建、零运行时依赖），含纯逻辑引擎、TapTap 适配层、126+ 项断言与难度仿真",
+  "license": "MIT",
+  "scripts": {
+    "start": "node serve.js 8080",
+    "test": "node tests/core.test.js && node tests/ads.test.js && node tests/ranks.test.js && node tests/dom.check.js && node tests/render.test.js && node tests/ui.smoke.js",
+    "sim": "node tests/sim.difficulty.js && node tests/sim.population.js"
+  },
+  "devDependencies": {
+    "jsdom": "^27.4.0"
+  }
+}

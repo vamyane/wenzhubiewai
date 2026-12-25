@@ -1,0 +1,240 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#12101f">
+<meta name="description" content="稳住别歪：竖屏单指叠塔小游戏。对准、落下、稳住，每层刻一个字，叠出你的塔碑文；塔倒还能免费领一次续命。">
+<title>稳住别歪 · 叠塔挑战</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/icon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none">
+  <defs>
+    <filter id="handWobble" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<div id="app">
+  <canvas id="stage"></canvas>
+
+  <!-- ============ 游戏内 HUD ============ -->
+  <div id="hud" class="hud is-hidden">
+    <div class="hud__top">
+      <div class="hud__stat">
+        <span class="hud__label">层数</span>
+        <strong id="hudLayer">0</strong>
+      </div>
+      <div class="hud__stat hud__stat--score">
+        <span class="hud__label">分数</span>
+        <strong id="hudScore">0</strong>
+      </div>
+      <div class="hud__stat">
+        <span class="hud__label">连击</span>
+        <strong id="hudCombo">0</strong>
+      </div>
+      <button id="btnHelp" class="icon-btn" aria-label="怎么玩">?</button>
+      <button id="btnPause" class="icon-btn" aria-label="暂停">Ⅱ</button>
+    </div>
+    <div id="comboPop" class="combo-pop" aria-hidden="true"></div>
+    <div class="hud__bottom">
+      <div id="propBar" class="prop-bar"></div>
+      <div id="adHint" class="ad-hint">道具免费领</div>
+    </div>
+  </div>
+
+  <!-- ============ 首页 ============ -->
+  <section id="screenHome" class="screen is-active">
+    <div class="home">
+      <div class="home__brand">
+        <img class="logo-mark" src="assets/icons/icon.svg" width="76" height="76" alt="稳住别歪 · 叠塔挑战 图标">
+        <h1 class="home__title">稳住别歪</h1>
+        <p class="home__sub">对准 · 落下 · 别贪那一层</p>
+      </div>
+      <div class="home__record">
+        <div class="record-item">
+          <span>最高</span><strong id="homeBest">0 层</strong>
+        </div>
+        <div class="record-item">
+          <span>最高分</span><strong id="homeScore">0</strong>
+        </div>
+        <div class="record-item">
+          <span>已刷</span><strong id="homeRuns">0 局</strong>
+        </div>
+      </div>
+      <button id="rankBadge" class="rank-badge" type="button">
+        <img id="rankBadgeIcon" class="rank-badge__icon" src="assets/ranks/svg/tier-1-rust.svg" alt="段位图标">
+        <span class="rank-badge__stars" id="rankBadgeStars">☆☆☆☆☆</span>
+        <span class="rank-badge__name" id="rankBadgeName">手生</span>
+        <span class="rank-badge__next" id="rankBadgeNext">先叠出一局看看</span>
+      </button>
+      <div class="home__modes" id="modePicker">
+        <button class="mode-chip" data-mode="easy">轻松</button>
+        <button class="mode-chip" data-mode="normal">标准</button>
+        <button class="mode-chip" data-mode="hard">硬核</button>
+      </div>
+      <button id="btnStart" class="btn btn--primary btn--wide">开始叠塔</button>
+      <div class="home__row">
+        <button id="btnDaily" class="btn btn--ghost">每日挑战</button>
+        <button id="btnRank" class="btn btn--ghost">排行榜</button>
+      </div>
+      <div class="home__row">
+        <button id="btnProps" class="btn btn--ghost">道具</button>
+        <button id="btnHowto" class="btn btn--ghost">怎么玩</button>
+      </div>
+      <div class="home__row">
+        <button id="btnSound" class="btn btn--ghost">音效：开</button>
+      </div>
+      <div class="skins" id="skinPicker">
+        <div class="skins__head">
+          <span class="skins__label">画面风格</span>
+          <span class="skins__count" id="skinCount">1 / 10</span>
+        </div>
+        <button class="skin-cycle" id="btnSkinCycle" type="button" aria-label="切换画面风格，点一下换下一种">
+          <span class="skin-cycle__dots" id="skinCycleDots" aria-hidden="true"></span>
+          <span class="skin-cycle__body">
+            <span class="skin-cycle__name" id="skinName">石板</span>
+            <span class="skin-cycle__sub" id="skinSub">现有版本</span>
+          </span>
+          <span class="skin-cycle__cue">下一个</span>
+        </button>
+        <div class="skin-rail" id="skinRail" role="tablist" aria-label="画面风格快速选择"></div>
+      </div>
+      <p class="home__tip" id="hostTip"></p>
+    </div>
+  </section>
+
+  <!-- ============ 结算 ============ -->
+  <section id="screenOver" class="screen screen--over">
+    <div class="over">
+      <div class="over__scroll">
+        <p class="over__kicker" id="overKicker">塔塌了</p>
+        <h2 class="over__layer"><span id="overLayer">0</span><small>层</small></h2>
+        <p class="over__why" id="overWhy"></p>
+        <div class="over__stats">
+          <div><span>得分</span><strong id="overScore">0</strong></div>
+          <div><span>最高连击</span><strong id="overCombo">0</strong></div>
+          <div><span>章节</span><strong id="overChapter">市井</strong></div>
+        </div>
+        <p class="over__rank"><img id="overRankIcon" class="over__rank-icon" src="assets/ranks/svg/tier-1-rust.svg" alt="段位图标"><span id="overRank">手生 1 星 · 距扶墙还差 1 层</span></p>
+        <div class="share-card" id="shareCardWrap">
+          <canvas id="shareCanvas" width="750" height="1200" aria-label="本局分享图"></canvas>
+          <p class="share-card__hint" id="shareCardHint" hidden></p>
+          <div class="share-card__btns">
+            <button id="btnSaveCard" class="btn btn--ghost">保存这张图</button>
+            <button id="btnShareCard" class="btn btn--primary">分享给好友</button>
+          </div>
+        </div>
+      </div>
+      <div class="over__bar">
+        <button id="btnRevive" class="btn btn--ad btn--wide">领一次续命机会</button>
+        <button id="btnRestart" class="btn btn--primary btn--wide">再来一局</button>
+        <div class="over__minor">
+          <button id="btnRank2" class="btn btn--text">看排行</button>
+          <button id="btnHome" class="btn btn--text">回首页</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 道具 / 广告 ============ -->
+  <section id="screenProps" class="screen">
+    <div class="panel">
+      <h2 class="panel__title">道具</h2>
+      <p class="panel__desc">每个道具点一次就能领 1 次机会，机会存着跨局不浪费；每局每类道具的次数上限由难度档决定。</p>
+      <div id="propShop" class="prop-shop"></div>
+      <p class="panel__note" id="adsNote"></p>
+      <button id="btnCloseProps" class="btn btn--ghost btn--wide">返回</button>
+    </div>
+  </section>
+
+  <!-- ============ 暂停 ============ -->
+  <section id="screenPause" class="screen">
+    <div class="panel panel--small">
+      <h2 class="panel__title">暂停</h2>
+      <p class="panel__desc" id="pauseInfo">层数 0 · 分数 0</p>
+      <button id="btnResume" class="btn btn--primary btn--wide">继续</button>
+      <button id="btnCashout" class="btn btn--ad btn--wide">收手 · 锁定成绩</button>
+      <button id="btnQuit" class="btn btn--text">放弃这局</button>
+    </div>
+  </section>
+
+  <!-- ============ 新手引导（首次进入自动弹） ============ -->
+  <section id="screenTutorial" class="screen screen--tut">
+    <div class="tut">
+      <div class="tut__art" id="tutArt"></div>
+      <p class="tut__kicker" id="tutKicker">第 1 步 / 3</p>
+      <h2 class="tut__title" id="tutTitle">点一下屏幕，塔块就落下</h2>
+      <p class="tut__text" id="tutText">中间那块左右摆动的方块，就是你要叠的下一层。手指点屏幕任意位置，它就落到塔顶。</p>
+      <div class="tut__dots" id="tutDots"></div>
+      <button id="btnTutNext" class="btn btn--primary btn--wide">下一步</button>
+      <button id="btnTutSkip" class="btn btn--text">跳过，直接开玩</button>
+    </div>
+  </section>
+
+  <!-- ============ 怎么玩（随时可看） ============ -->
+  <section id="screenHelp" class="screen">
+    <div class="panel panel--help">
+      <h2 class="panel__title">怎么玩 · 30 秒看懂</h2>
+      <ol class="rules">
+        <li><b>目标</b>：一层层往上叠，层数越高分越高。</li>
+        <li><b>操作</b>：点屏幕任意位置，摆动的那块就落下；落点就是它最终位置。</li>
+        <li><b>对齐</b>：落点离塔心越近越好；压进绿色判定区就是<b>完美</b>，塔宽不缩、连击 +1。</li>
+        <li><b>变窄</b>：没对齐的部分会削掉，塔越叠越窄——这就是难度的来源。</li>
+        <li><b>失败</b>：偏移超过当前塔宽的一半，或塔宽窄过 6%，塔就塌了。</li>
+        <li><b>得分</b>：每层 10 分，连击每层再 +2，完美额外 +10，每 10 层里程碑 +50 并送 1 次道具机会。</li>
+        <li><b>道具</b>：底部 6 格分别是慢速/校准线/续命/加倍/抹平/换字，看 1 次激励视频得 1 次机会（每局上限见道具面板）。</li>
+      </ol>
+      <button id="btnCloseHelp" class="btn btn--ghost btn--wide">知道了</button>
+    </div>
+  </section>
+
+  <!-- ============ 段位与全国排名 ============ -->
+  <section id="screenRank" class="screen">
+    <div class="panel panel--rank">
+      <p class="rank__kicker">段位 · 按历史最高层数</p>
+      <img id="rankHeadIcon" class="rank__icon" src="assets/ranks/svg/tier-1-rust.svg" alt="当前段位图标">
+      <h2 class="rank__head" id="rankHead">手生</h2>
+      <p class="rank__stars" id="rankStars">☆☆☆☆☆</p>
+      <p class="rank__note" id="rankNote">塔还没认你当主人</p>
+      <p class="rank__national" id="rankNational">全国排名：还没上榜</p>
+      <div class="rank__list" id="rankList"></div>
+      <button id="btnRankBoard" class="btn btn--primary btn--wide">看全服排行榜</button>
+      <button id="btnCloseRank" class="btn btn--text">关掉</button>
+    </div>
+  </section>
+
+  <!-- ============ 从分享卡片进来：先看好友的塔碑 ============ -->
+  <section id="screenFriend" class="screen">
+    <div class="panel panel--friend">
+      <p class="friend__kicker">好友的塔碑</p>
+      <h2 class="friend__head" id="friendHead">市井 · 0 层</h2>
+      <p class="friend__body" id="friendBody"></p>
+      <p class="friend__motto" id="friendMotto"></p>
+      <button id="btnFriendPlay" class="btn btn--primary btn--wide">我也来叠一手</button>
+      <button id="btnFriendClose" class="btn btn--text">先看看</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast"></div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/ranks.js"></script>
+<script src="js/core.js"></script>
+<script src="js/platform.js"></script>
+<script src="js/ads.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/skins.js"></script>
+<script src="js/dim3.js"></script>
+<script src="js/render.js"></script>
+<script src="js/sharecard.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

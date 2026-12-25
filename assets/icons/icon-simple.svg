@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1730"/>
+      <stop offset="0.62" stop-color="#1f1526"/>
+      <stop offset="1" stop-color="#241a05"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.46" r="0.62">
+      <stop offset="0" stop-color="#6ff2d0" stop-opacity="0.20"/>
+      <stop offset="0.55" stop-color="#6ff2d0" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#6ff2d0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="base" cx="0.5" cy="1" r="0.7">
+      <stop offset="0" stop-color="#ffb648" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffb648" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ag" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="0.55" stop-color="#ffb648"/>
+      <stop offset="1" stop-color="#ff9a3d"/>
+    </linearGradient>
+    <linearGradient id="ag2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#ffb648"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <g transform="scale(1.06) translate(-29 -34)">
+  <g opacity="1.0">
+      <rect x="202.0" y="796" width="620" height="74" rx="26" fill="url(#ag)"/>
+      <rect x="202.0" y="796" width="620" height="74" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+      <rect x="251.6" y="807.8" width="279.0" height="9.6" rx="4.8" fill="#ffffff" fill-opacity="0.45"/>
+    </g><g opacity="1.0">
+      <rect x="242.0" y="714" width="540" height="74" rx="26" fill="url(#ag)"/>
+      <rect x="242.0" y="714" width="540" height="74" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+      <rect x="285.2" y="725.8" width="243.0" height="9.6" rx="4.8" fill="#ffffff" fill-opacity="0.45"/>
+    </g><g opacity="1.0">
+      <rect x="279.5" y="632" width="465" height="74" rx="26" fill="url(#ag)"/>
+      <rect x="279.5" y="632" width="465" height="74" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+      <rect x="316.7" y="643.8" width="209.2" height="9.6" rx="4.8" fill="#ffffff" fill-opacity="0.45"/>
+    </g><g opacity="1.0">
+      <rect x="317.0" y="550" width="390" height="74" rx="26" fill="url(#ag)"/>
+      <rect x="317.0" y="550" width="390" height="74" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+      <rect x="348.2" y="561.8" width="175.5" height="9.6" rx="4.8" fill="#ffffff" fill-opacity="0.45"/>
+    </g><g opacity="1.0">
+      <rect x="352.0" y="468" width="320" height="74" rx="26" fill="url(#ag)"/>
+      <rect x="352.0" y="468" width="320" height="74" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+      <rect x="377.6" y="479.8" width="144.0" height="9.6" rx="4.8" fill="#ffffff" fill-opacity="0.45"/>
+    </g><g opacity="1.0">
+      <rect x="384.5" y="386" width="255" height="74" rx="26" fill="url(#ag)"/>
+      <rect x="384.5" y="386" width="255" height="74" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+      <rect x="404.9" y="397.8" width="114.8" height="9.6" rx="4.8" fill="#ffffff" fill-opacity="0.45"/>
+    </g><g transform="rotate(-9 512.0 295.0)" opacity="1.0">
+      <rect x="416" y="264" width="192" height="62" rx="20" fill="url(#ag)"/>
+      <rect x="416" y="264" width="192" height="62" rx="20" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+      <rect x="431.4" y="273.9" width="86.4" height="8.1" rx="4.0" fill="#ffffff" fill-opacity="0.45"/>
+    </g>
+  </g>
+</svg>
